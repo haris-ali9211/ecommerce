@@ -12,6 +12,6 @@ async function getProduct() {
     }
 }
 
-module.exports= {
-    getProduct : getProduct
+module.exports = {
+    getProduct
 }
