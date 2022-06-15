@@ -24,8 +24,8 @@ router.use((request, response, next) => {
 router.route('/products').get((request, response) => {
 
     dboperation.getProduct().then(result => {
-        // response.json(result);
-        console.table(result)
+        response.json(result);
+        console.log(result)
     })
 
 })
