@@ -47,7 +47,7 @@ router.route('/addOrder').post((request, response) => {
     
     dboperation.addOrder(order).then(result => {
         //    response.status(201).json(result);
-        // console.log("🚀 ~ file: api.js ~ line 47 ~ router.route ~ request", request.body)
+        console.log("🚀 ~ file: api.js ~ line 47 ~ router.route ~ request", request.body)
         console.log(result)
     })
 
