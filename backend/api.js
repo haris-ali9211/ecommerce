@@ -24,14 +24,14 @@ router.use((request, response, next) => {
 router.route('/products').get((request, response) => {
 
     dboperation.getProduct().then(result => {
-        response.json(result[0]);
-        // console.log(result)
+        response.json(result);
+        console.log(result)
     })
 
 })
 
 
-router.route('/products/:id').get((request, response) => {
+router.route('/product/:id').get((request, response) => {
 
     dboperation.getSpecificOrder(request.params.id).then(result => {
         response.json(result[0]);
@@ -41,13 +41,14 @@ router.route('/products/:id').get((request, response) => {
 })
 
 
-router.route('/addOrder').post((request,response)=>{
+router.route('/addOrder').post((request, response) => {
 
-    let order = {...request.body}
-
-    dboperations.addOrder(order).then(result => {
-    //    response.status(201).json(result);
-    console.log(result)
+    let order = { ...request.body }
+    
+    dboperation.addOrder(order).then(result => {
+        //    response.status(201).json(result);
+        // console.log("🚀 ~ file: api.js ~ line 47 ~ router.route ~ request", request.body)
+        console.log(result)
     })
 
 })

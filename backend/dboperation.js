@@ -4,8 +4,8 @@ const sql = require('mssql');
 async function getProduct() {
     try {
         let pool = await sql.connect(config);
-        // let products = await pool.request().query("SELECT top 30000 p.category_id,p.created_at,p.deleted_at,p.description,p.discount_id,p.inventory_id,p.modified_at,p.name,p.price FROM product as p");
-        let products = await pool.request().query("select * from product");
+        let products = await pool.request().query("SELECT top 3 p.category_id,p.created_at,p.deleted_at,p.description,p.discount_id,p.inventory_id,p.modified_at,p.name,p.price FROM product as p");
+        // let products = await pool.request().query("select * from product");
         return products.recordsets;
     }
     catch (error) {
@@ -17,8 +17,8 @@ async function getSpecificOrder(orderId) {
     try {
         let pool = await sql.connect(config);
         let products = await pool.request()
-        .input('input_parameter', sql.Int, orderId)
-        .query("select * from product where product_id = @input_parameter");
+            .input('input_parameter', sql.Int, orderId)
+            .query("select * from product where product_id = @input_parameter");
         return products.recordsets;
     }
     catch (error) {
@@ -28,7 +28,7 @@ async function getSpecificOrder(orderId) {
 
 
 async function addOrder(order) {
-
+    
     try {
         let pool = await sql.connect(config);
         let insertProduct = await pool.request()
@@ -40,10 +40,13 @@ async function addOrder(order) {
             .input('inventory_id', sql.Int, order.inventory_id)
             .input('price', sql.Decimal, order.price)
             .input('discount_id', sql.Int, order.discount_id)
-            .input('created_at', Math.floor(Date.now()/1000), order.created_at)
+            // .input('created_at', Math.floor(Date.now() / 1000), order.created_at)
             .input('deleted_at', sql.DateTime, order.deleted_at)
             .input('modified_at', sql.DateTime, order.modified_at)
-            .execute('InsertOrders');
+            // .execute('product');
+            .query("INSERT INTO product (name, description, SKU, category_id, inventory_id, price ,discount_id ,deleted_at, modified_at  ) VALUES (@name, @description, @SKU, @category_id, @inventory_id, @price, @discount_id, @deleted_at, @modified_at)");
+
+
         return insertProduct.recordsets;
     }
     catch (err) {
