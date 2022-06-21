@@ -4,8 +4,13 @@ const sql = require('mssql');
 async function getProduct() {
     try {
         let pool = await sql.connect(config);
-        let products = await pool.request().query("SELECT top 3 p.category_id,p.created_at,p.deleted_at,p.description,p.discount_id,p.inventory_id,p.modified_at,p.name,p.price FROM product as p");
+        //! this for EcommerceTest
+        // let products = await pool.request().query("SELECT top 3 p.category_id,p.created_at,p.deleted_at,p.description,p.discount_id,p.inventory_id,p.modified_at,p.name,p.price FROM product as p");
         // let products = await pool.request().query("select * from product");
+        //! this for ecommerceHaris
+        let products = await pool.request().query("select * from Sheet0$");
+
+
         return products.recordsets;
     }
     catch (error) {
