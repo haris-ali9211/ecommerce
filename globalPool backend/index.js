@@ -12,7 +12,7 @@ app.get('/path', route1)
 //connect the pool and start the web server when done
 appPool.connect().then(function (pool) {
     app.locals.db = pool;
-    console.log("🚀 ~ file: index.js ~ line 15 ~ pool", app.locals)
+    // console.log("🚀 ~ file: index.js ~ line 15 ~ pool", app.locals)
     const server = app.listen(3000, function () {
         const host = server.address().address
         const port = server.address().port
