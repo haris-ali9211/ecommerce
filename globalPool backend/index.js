@@ -5,9 +5,9 @@ var config = require('./dbconfig');
 //instantiate a connection pool
 const appPool = new sql.ConnectionPool(config)
 //require route handlers and use the same connection pool everywhere
-const route1 = require('./dboperation')
+const sqlRoutes = require('./dboperation')
 const app = express()
-app.get('/path', route1)
+app.use('/path', sqlRoutes)
 
 //connect the pool and start the web server when done
 appPool.connect().then(function (pool) {
